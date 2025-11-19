@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How Well Do You Know Me?</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: #ffe6f2;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .container {
+      background: white;
+      width: 90%;
+      max-width: 500px;
+      padding: 25px;
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    h1 {
+      color: #ff4d88;
+      margin-bottom: 20px;
+    }
+    .question {
+      font-size: 18px;
+      font-weight: bold;
+      margin: 20px 0 10px;
+    }
+    button {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border: none;
+      border-radius: 10px;
+      background: #ff99c2;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    button:hover {
+      background: #ff4d88;
+      color: white;
+    }
+    #result {
+      margin-top: 20px;
+      font-size: 20px;
+      color: #d63384;
+      font-weight: bold;
+    }
+    /* Floating hearts animation */
+    .heart {
+      position: fixed;
+      bottom: -10px;
+      color: #ff4d88;
+      font-size: 24px;
+      animation: floatUp 5s linear infinite;
+      opacity: 0.8;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-120vh) scale(1.5); opacity: 0; }
+    }
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1>💖 How Well Do You Know Me? 💖</h1>
+
+    <div id="quiz"></div>
+
+    <div id="result"></div>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        q: "What is my favorite food?",
+        options: ["Pizza", "Pasta", "Burger", "Your choice 😄"],
+        answer: 3
+      },
+      {
+        q: "What is my favorite color?",
+        options: ["Pink", "Blue", "Black", "Red"],
+        answer: 0
+      },
+      {
+        q: "My dream vacation place?",
+        options: ["Paris", "Maldives", "Tokyo", "Anywhere with you 💛"],
+        answer: 3
+      },
+      {
+        q: "Which movie do I love the most?",
+        options: ["Romance", "Comedy", "Horror", "Anything we watch together"],
+        answer: 3
+      },
+      {
+        q: "What always makes me smile?",
+        options: ["Food", "Music", "You", "Sleep"],
+        answer: 2
+      }
+    ];
+
+    let score = 0;
+    let index = 0;
+
+    function loadQuestion() {
+      if (index >= questions.length) {
+        showResult();
+        return;
+      }
+
+      const qBox = document.getElementById("quiz");
+      const current = questions[index];
+
+      qBox.innerHTML = `
+        <div class='question'>${current.q}</div>
+        ${current.options
+          .map((opt, i) => `<button onclick='checkAnswer(${i})'>${opt}</button>`)
+          .join("")}
+      `;
+    }
+
+    function checkAnswer(selected) {
+      if (selected === questions[index].answer) score++;
+      index++;
+      loadQuestion();
+    }
+
+    function showResult() {
+      const qBox = document.getElementById("quiz");
+      qBox.innerHTML = "";
+
+      let message = "";
+      if (score === questions.length) message = "WOW!! You know me PERFECTLY 😭❤️";
+      else if (score >= questions.length / 2) message = "You know me pretty well 😘💛";
+      else message = "You cute idiot 😭💗 You need to know me more!";
+
+      document.getElementById("result").innerHTML = `Your Score: ${score}/${questions.length}<br><br>${message}`;
+    }
+
+    loadQuestion();
+  </script>
+  <script>
+    /* Floating hearts generator */
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "❤";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = 3 + Math.random() * 3 + "s";
+      heart.style.fontSize = 20 + Math.random() * 20 + "px";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }
+    setInterval(createHeart, 500);
+  </script>
+</body>
+</html>
